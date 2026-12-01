@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { WhatsAppButton } from './components/common/WhatsAppButton';
@@ -110,6 +111,9 @@ export function App() {
           defaultTab={modalTab}
           initialSpecificService={modalSpecific}
         />
+
+        {/* Vercel Web Analytics */}
+        <Analytics />
 
       </div>
     </Router>
