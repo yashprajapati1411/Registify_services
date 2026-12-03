@@ -1,10 +1,17 @@
+import { NotFoundPage } from './NotFoundPage';
 import React from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { 
   Clock, Calendar, User, ArrowLeft, ArrowRight, 
   MessageCircle, Share2, Building, ShieldCheck, ChevronRight 
 } from 'lucide-react';
 import { getBlogPostBySlug, BLOG_POSTS } from '../data/blogData';
+
+function inlineText(text: string) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, index) =>
+    part.startsWith('**') && part.endsWith('**') ? <strong key={index}>{part.slice(2, -2)}</strong> : part
+  );
+}
 
 interface BlogPostPageProps {
   onOpenConsultation: (tab?: 'loan' | 'business', specific?: string) => void;
@@ -15,10 +22,12 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({ onOpenConsultation }
   const post = getBlogPostBySlug(slug || '');
 
   if (!post) {
-    return <Navigate to="/blog" replace />;
+    return <NotFoundPage />;
   }
 
-  const otherPosts = BLOG_POSTS.filter(p => p.id !== post.id).slice(0, 3);
+  const otherPosts = BLOG_POSTS.filter(p => p.id !== post.id)
+    .sort((a, b) => Number(b.category === post.category) - Number(a.category === post.category))
+    .slice(0, 3);
 
   // Simple markdown renderer for headers, tables, bold, and lists
   const renderFormattedContent = (content: string) => {
@@ -39,7 +48,7 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({ onOpenConsultation }
               <tr>
                 {header.map((th, thIdx) => (
                   <th key={thIdx} className="px-4 py-3 font-semibold font-serif">
-                    {th.trim()}
+                    {inlineText(th.trim())}
                   </th>
                 ))}
               </tr>
@@ -49,7 +58,7 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({ onOpenConsultation }
                 <tr key={trIdx} className="hover:bg-[#FFF9F1]">
                   {tr.map((td, tdIdx) => (
                     <td key={tdIdx} className="px-4 py-2.5 text-[#1F2A44]">
-                      {td.trim()}
+                      {inlineText(td.trim())}
                     </td>
                   ))}
                 </tr>
@@ -87,13 +96,13 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({ onOpenConsultation }
       } else if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
         elements.push(
           <li key={index} className="ml-5 list-disc text-xs sm:text-sm text-[#5B6477] leading-relaxed my-1">
-            {trimmed.substring(2)}
+            {inlineText(trimmed.substring(2))}
           </li>
         );
       } else if (/^\d+\.\s/.test(trimmed)) {
         elements.push(
           <li key={index} className="ml-5 list-decimal text-xs sm:text-sm text-[#1F2A44] leading-relaxed my-1 font-medium">
-            {trimmed.replace(/^\d+\.\s/, '')}
+            {inlineText(trimmed.replace(/^\d+\.\s/, ''))}
           </li>
         );
       } else if (trimmed.startsWith('---')) {
@@ -101,7 +110,7 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({ onOpenConsultation }
       } else if (trimmed.length > 0) {
         elements.push(
           <p key={index} className="text-xs sm:text-sm text-[#1F2A44] leading-relaxed my-3 font-sans">
-            {trimmed}
+            {inlineText(trimmed)}
           </p>
         );
       }

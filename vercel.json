@@ -1,16 +1,448 @@
 {
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
-  ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "X-XSS-Protection", "value": "1; mode=block" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
+    }
+  ],
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/business",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/loans",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/terms-and-conditions",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/services/company-incorporation",
+      "destination": "/services/company-registration",
+      "permanent": true
+    },
+    {
+      "source": "/services/pvt-ltd-registration",
+      "destination": "/services/company-registration",
+      "permanent": true
+    },
+    {
+      "source": "/loans/company-registration",
+      "destination": "/services/company-registration",
+      "permanent": true
+    },
+    {
+      "source": "/loans/company-incorporation",
+      "destination": "/services/company-registration",
+      "permanent": true
+    },
+    {
+      "source": "/loans/pvt-ltd-registration",
+      "destination": "/services/company-registration",
+      "permanent": true
+    },
+    {
+      "source": "/business/company-registration",
+      "destination": "/services/company-registration",
+      "permanent": true
+    },
+    {
+      "source": "/business/company-incorporation",
+      "destination": "/services/company-registration",
+      "permanent": true
+    },
+    {
+      "source": "/business/pvt-ltd-registration",
+      "destination": "/services/company-registration",
+      "permanent": true
+    },
+    {
+      "source": "/loans/llp-registration",
+      "destination": "/services/llp-registration",
+      "permanent": true
+    },
+    {
+      "source": "/business/llp-registration",
+      "destination": "/services/llp-registration",
+      "permanent": true
+    },
+    {
+      "source": "/loans/opc-registration",
+      "destination": "/services/opc-registration",
+      "permanent": true
+    },
+    {
+      "source": "/business/opc-registration",
+      "destination": "/services/opc-registration",
+      "permanent": true
+    },
+    {
+      "source": "/loans/partnership-firm",
+      "destination": "/services/partnership-firm",
+      "permanent": true
+    },
+    {
+      "source": "/business/partnership-firm",
+      "destination": "/services/partnership-firm",
+      "permanent": true
+    },
+    {
+      "source": "/loans/proprietorship-setup",
+      "destination": "/services/proprietorship-setup",
+      "permanent": true
+    },
+    {
+      "source": "/business/proprietorship-setup",
+      "destination": "/services/proprietorship-setup",
+      "permanent": true
+    },
+    {
+      "source": "/loans/section-8-company",
+      "destination": "/services/section-8-company",
+      "permanent": true
+    },
+    {
+      "source": "/business/section-8-company",
+      "destination": "/services/section-8-company",
+      "permanent": true
+    },
+    {
+      "source": "/loans/public-limited-company",
+      "destination": "/services/public-limited-company",
+      "permanent": true
+    },
+    {
+      "source": "/business/public-limited-company",
+      "destination": "/services/public-limited-company",
+      "permanent": true
+    },
+    {
+      "source": "/loans/ngo-trust-registration",
+      "destination": "/services/ngo-trust-registration",
+      "permanent": true
+    },
+    {
+      "source": "/business/ngo-trust-registration",
+      "destination": "/services/ngo-trust-registration",
+      "permanent": true
+    },
+    {
+      "source": "/loans/startup-india-recognition",
+      "destination": "/services/startup-india-recognition",
+      "permanent": true
+    },
+    {
+      "source": "/business/startup-india-recognition",
+      "destination": "/services/startup-india-recognition",
+      "permanent": true
+    },
+    {
+      "source": "/loans/udyam-registration",
+      "destination": "/services/udyam-registration",
+      "permanent": true
+    },
+    {
+      "source": "/business/udyam-registration",
+      "destination": "/services/udyam-registration",
+      "permanent": true
+    },
+    {
+      "source": "/loans/iso-certification",
+      "destination": "/services/iso-certification",
+      "permanent": true
+    },
+    {
+      "source": "/business/iso-certification",
+      "destination": "/services/iso-certification",
+      "permanent": true
+    },
+    {
+      "source": "/loans/fssai-license",
+      "destination": "/services/fssai-license",
+      "permanent": true
+    },
+    {
+      "source": "/business/fssai-license",
+      "destination": "/services/fssai-license",
+      "permanent": true
+    },
+    {
+      "source": "/loans/iec-registration",
+      "destination": "/services/iec-registration",
+      "permanent": true
+    },
+    {
+      "source": "/business/iec-registration",
+      "destination": "/services/iec-registration",
+      "permanent": true
+    },
+    {
+      "source": "/loans/trademark-registration",
+      "destination": "/services/trademark-registration",
+      "permanent": true
+    },
+    {
+      "source": "/business/trademark-registration",
+      "destination": "/services/trademark-registration",
+      "permanent": true
+    },
+    {
+      "source": "/loans/gem-registration",
+      "destination": "/services/gem-registration",
+      "permanent": true
+    },
+    {
+      "source": "/business/gem-registration",
+      "destination": "/services/gem-registration",
+      "permanent": true
+    },
+    {
+      "source": "/loans/gst-services",
+      "destination": "/services/gst-services",
+      "permanent": true
+    },
+    {
+      "source": "/business/gst-services",
+      "destination": "/services/gst-services",
+      "permanent": true
+    },
+    {
+      "source": "/loans/taxation-accounting",
+      "destination": "/services/taxation-accounting",
+      "permanent": true
+    },
+    {
+      "source": "/business/taxation-accounting",
+      "destination": "/services/taxation-accounting",
+      "permanent": true
+    },
+    {
+      "source": "/loans/roc-compliance",
+      "destination": "/services/roc-compliance",
+      "permanent": true
+    },
+    {
+      "source": "/business/roc-compliance",
+      "destination": "/services/roc-compliance",
+      "permanent": true
+    },
+    {
+      "source": "/loans/documentation-agreements",
+      "destination": "/services/documentation-agreements",
+      "permanent": true
+    },
+    {
+      "source": "/business/documentation-agreements",
+      "destination": "/services/documentation-agreements",
+      "permanent": true
+    },
+    {
+      "source": "/loans/business-loan",
+      "destination": "/services/business-loan",
+      "permanent": true
+    },
+    {
+      "source": "/business/business-loan",
+      "destination": "/services/business-loan",
+      "permanent": true
+    },
+    {
+      "source": "/loans/personal-loan",
+      "destination": "/services/personal-loan",
+      "permanent": true
+    },
+    {
+      "source": "/business/personal-loan",
+      "destination": "/services/personal-loan",
+      "permanent": true
+    },
+    {
+      "source": "/loans/msme-loan",
+      "destination": "/services/msme-loan",
+      "permanent": true
+    },
+    {
+      "source": "/business/msme-loan",
+      "destination": "/services/msme-loan",
+      "permanent": true
+    },
+    {
+      "source": "/loans/home-loan",
+      "destination": "/services/home-loan",
+      "permanent": true
+    },
+    {
+      "source": "/business/home-loan",
+      "destination": "/services/home-loan",
+      "permanent": true
+    },
+    {
+      "source": "/loans/loan-against-property",
+      "destination": "/services/loan-against-property",
+      "permanent": true
+    },
+    {
+      "source": "/business/loan-against-property",
+      "destination": "/services/loan-against-property",
+      "permanent": true
+    },
+    {
+      "source": "/loans/working-capital-loan",
+      "destination": "/services/working-capital-loan",
+      "permanent": true
+    },
+    {
+      "source": "/business/working-capital-loan",
+      "destination": "/services/working-capital-loan",
+      "permanent": true
+    },
+    {
+      "source": "/loans/machinery-loan",
+      "destination": "/services/machinery-loan",
+      "permanent": true
+    },
+    {
+      "source": "/business/machinery-loan",
+      "destination": "/services/machinery-loan",
+      "permanent": true
+    },
+    {
+      "source": "/loans/project-finance",
+      "destination": "/services/project-finance",
+      "permanent": true
+    },
+    {
+      "source": "/business/project-finance",
+      "destination": "/services/project-finance",
+      "permanent": true
+    },
+    {
+      "source": "/loans/commercial-vehicle-loan",
+      "destination": "/services/commercial-vehicle-loan",
+      "permanent": true
+    },
+    {
+      "source": "/business/commercial-vehicle-loan",
+      "destination": "/services/commercial-vehicle-loan",
+      "permanent": true
+    },
+    {
+      "source": "/loans/car-loan",
+      "destination": "/services/car-loan",
+      "permanent": true
+    },
+    {
+      "source": "/business/car-loan",
+      "destination": "/services/car-loan",
+      "permanent": true
+    },
+    {
+      "source": "/loans/education-loan",
+      "destination": "/services/education-loan",
+      "permanent": true
+    },
+    {
+      "source": "/business/education-loan",
+      "destination": "/services/education-loan",
+      "permanent": true
+    },
+    {
+      "source": "/loans/lap-for-business",
+      "destination": "/services/lap-for-business",
+      "permanent": true
+    },
+    {
+      "source": "/business/lap-for-business",
+      "destination": "/services/lap-for-business",
+      "permanent": true
+    },
+    {
+      "source": "/loans/overdraft-cash-credit",
+      "destination": "/services/overdraft-cash-credit",
+      "permanent": true
+    },
+    {
+      "source": "/business/overdraft-cash-credit",
+      "destination": "/services/overdraft-cash-credit",
+      "permanent": true
+    },
+    {
+      "source": "/loans/debt-consolidation",
+      "destination": "/services/debt-consolidation",
+      "permanent": true
+    },
+    {
+      "source": "/business/debt-consolidation",
+      "destination": "/services/debt-consolidation",
+      "permanent": true
+    },
+    {
+      "source": "/loans/digital-marketing",
+      "destination": "/services/digital-marketing",
+      "permanent": true
+    },
+    {
+      "source": "/business/digital-marketing",
+      "destination": "/services/digital-marketing",
+      "permanent": true
+    },
+    {
+      "source": "/loans/seo-optimization",
+      "destination": "/services/seo-optimization",
+      "permanent": true
+    },
+    {
+      "source": "/business/seo-optimization",
+      "destination": "/services/seo-optimization",
+      "permanent": true
+    },
+    {
+      "source": "/services/web-development",
+      "destination": "/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/loans/website-development",
+      "destination": "/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/loans/web-development",
+      "destination": "/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/business/website-development",
+      "destination": "/services/website-development",
+      "permanent": true
+    },
+    {
+      "source": "/business/web-development",
+      "destination": "/services/website-development",
+      "permanent": true
     }
   ]
 }

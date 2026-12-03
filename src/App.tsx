@@ -1,5 +1,7 @@
+import { redirects } from './data/searchPages';
+import { SEO } from './components/common/SEO';
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { Navigate, Routes, Route, useLocation } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
@@ -15,7 +17,7 @@ import { ServiceDetailPage } from './pages/ServiceDetailPage';
 import { BlogIndexPage } from './pages/BlogIndexPage';
 import { BlogPostPage } from './pages/BlogPostPage';
 import { ContactPage } from './pages/ContactPage';
-import { AdminDashboardPage } from './pages/AdminDashboardPage';
+const AdminDashboardPage = React.lazy(() => import('./pages/AdminDashboardPage').then(module => ({ default: module.AdminDashboardPage })));
 import { DisclaimerPage } from './pages/DisclaimerPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { TermsPage } from './pages/TermsPage';
@@ -34,6 +36,8 @@ const ScrollToTop = () => {
 };
 
 export function App() {
+  const location = useLocation();
+  const destination = redirects.get(location.pathname.replace(/\/+$/, ''));
   const [isConsultationOpen, setIsConsultationOpen] = useState(false);
   const [modalTab, setModalTab] = useState<'loan' | 'business'>('business');
   const [modalSpecific, setModalSpecific] = useState<string>('');
@@ -50,7 +54,8 @@ export function App() {
   };
 
   return (
-    <Router>
+    <>
+      <SEO />
       <ScrollToTop />
       <div className="min-h-screen flex flex-col bg-white text-[#1F2A44] font-sans antialiased selection:bg-[#F7D774] selection:text-[#27368F]">
         
@@ -59,7 +64,7 @@ export function App() {
 
         {/* Dynamic Route Content */}
         <main className="flex-grow">
-          <Routes>
+          {destination ? <Navigate to={destination + location.search + location.hash} replace /> : <Routes>
             <Route path="/" element={<HomePage onOpenConsultation={handleOpenConsultation} />} />
             <Route path="/about" element={<AboutPage onOpenConsultation={() => handleOpenConsultation()} />} />
             
@@ -81,7 +86,7 @@ export function App() {
             <Route path="/contact" element={<ContactPage />} />
 
             {/* Admin Management Dashboard */}
-            <Route path="/admin" element={<AdminDashboardPage />} />
+            <Route path="/admin" element={<React.Suspense fallback={null}><AdminDashboardPage /></React.Suspense>} />
 
             {/* Statutory & Legal Pages */}
             <Route path="/disclaimer" element={<DisclaimerPage />} />
@@ -92,7 +97,7 @@ export function App() {
 
             {/* 404 Catch All */}
             <Route path="*" element={<NotFoundPage />} />
-          </Routes>
+          </Routes>}
         </main>
 
         {/* Global Footer */}
@@ -116,7 +121,7 @@ export function App() {
         <Analytics />
 
       </div>
-    </Router>
+    </>
   );
 }
 

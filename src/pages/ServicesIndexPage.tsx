@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Search } from 'lucide-react';
 import { ALL_UNIFIED_SERVICES, UnifiedServiceItem } from '../data/servicesCatalog';
-import { SEO } from '../components/common/SEO';
 
 interface ServicesIndexPageProps {
   onOpenConsultation: (tab?: 'loan' | 'business', specific?: string) => void;
@@ -32,11 +31,6 @@ export const ServicesIndexPage: React.FC<ServicesIndexPageProps> = ({ onOpenCons
 
   return (
     <div className="bg-white min-h-screen pt-32 sm:pt-36 lg:pt-40 pb-16 md:pb-20">
-      <SEO
-        title="Our Services | Corporate Registration, Certifications & Finance"
-        description="Explore Registify Services complete catalog of corporate incorporation, Startup India, ISO certifications, GST compliance, and MSME loan services."
-        canonicalPath="/services"
-      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Page Hero Header */}

@@ -1,12 +1,12 @@
+import { NotFoundPage } from './NotFoundPage';
 import React, { useState } from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { 
   ChevronRight, ArrowRight, MessageCircle, CheckCircle2, 
   HelpCircle, FileText, Shield, Award, Building, Landmark,
   ChevronDown
 } from 'lucide-react';
 import { getServiceBySlug, ALL_UNIFIED_SERVICES } from '../data/servicesCatalog';
-import { SEO } from '../components/common/SEO';
 
 interface ServiceDetailPageProps {
   onOpenConsultation: (tab?: 'loan' | 'business', specific?: string) => void;
@@ -15,22 +15,18 @@ interface ServiceDetailPageProps {
 export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ onOpenConsultation }) => {
   const { slug } = useParams<{ slug: string }>();
   const [activeTab, setActiveTab] = useState<'overview' | 'benefits' | 'eligibility' | 'process' | 'documents' | 'faqs'>('overview');
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   const service = slug ? getServiceBySlug(slug) : undefined;
 
   if (!service) {
-    return <Navigate to="/services" replace />;
+    return <NotFoundPage />;
   }
 
-  const toggleFaq = (idx: number) => {
-    setOpenFaqIndex(openFaqIndex === idx ? null : idx);
-  };
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+      el.scrollIntoView({ behavior: 'auto' });
     }
   };
 
@@ -41,11 +37,6 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ onOpenCons
 
   return (
     <div className="bg-white min-h-screen">
-      <SEO
-        title={service.title}
-        description={service.shortDescription}
-        canonicalPath={`/services/${service.slug}`}
-      />
       
       {/* 1. BREADCRUMB & HERO */}
       <section className="bg-[#FFF9F1] border-b border-[#DFE4F1] pt-32 sm:pt-36 lg:pt-40 pb-10 md:pb-16">
@@ -351,32 +342,14 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ onOpenCons
 
             <div className="space-y-3">
               {service.faqs.map((faq, idx) => {
-                const isOpen = openFaqIndex === idx;
                 return (
-                  <div
-                    key={idx}
-                    className="rounded-xl border border-[#DFE4F1] overflow-hidden bg-white shadow-xs"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => toggleFaq(idx)}
-                      className="w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none hover:bg-[#FFF9F1] transition-colors"
-                    >
-                      <span className="font-serif font-semibold text-sm sm:text-base text-[#2B1E6B] pr-4">
-                        {faq.question}
-                      </span>
-                      <ChevronDown
-                        className={`w-4 h-4 text-[#2B1E6B] transition-transform duration-200 flex-shrink-0 ${
-                          isOpen ? 'rotate-180 text-[#E0603A]' : ''
-                        }`}
-                      />
-                    </button>
-                    {isOpen && (
-                      <div className="px-6 pb-5 pt-1 text-xs sm:text-sm text-[#5B6477] leading-relaxed border-t border-[#DFE4F1]/60 font-sans">
-                        {faq.answer}
-                      </div>
-                    )}
-                  </div>
+                  <details key={idx} name="service-faq" open={idx === 0} className="group rounded-xl border border-[#DFE4F1] bg-white shadow-xs">
+                    <summary className="flex cursor-pointer items-center justify-between gap-3 px-6 py-4 font-serif text-sm font-semibold text-[#2B1E6B]">
+                      {faq.question}
+                      <ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" />
+                    </summary>
+                    <div className="border-t border-[#DFE4F1] px-6 py-4 text-sm leading-relaxed text-[#5B6477]">{faq.answer}</div>
+                  </details>
                 );
               })}
             </div>

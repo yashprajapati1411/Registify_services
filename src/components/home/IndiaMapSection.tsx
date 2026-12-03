@@ -245,9 +245,7 @@ export const IndiaMapSection: React.FC = () => {
       ref={sectionRef}
       id="pres"
       className="relative bg-[#2B1E6B] text-white overflow-hidden select-none min-h-[920px]"
-      style={{
-        height: typeof window !== 'undefined' && window.innerWidth >= 1024 ? `${CANVAS_H * scale}px` : undefined,
-      }}
+
     >
       {/* DESKTOP RESPONSIVE CONTAINER WITH MATHEMATICALLY-ACCURATE PROPORTIONAL SCALING */}
       <div

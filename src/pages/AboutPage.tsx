@@ -5,7 +5,6 @@ import {
   Users, CheckCircle2, ArrowRight, MapPin, Scale, Award,
   Sparkles, Briefcase, TrendingUp
 } from 'lucide-react';
-import { SEO } from '../components/common/SEO';
 
 interface AboutPageProps {
   onOpenConsultation: () => void;
@@ -14,11 +13,6 @@ interface AboutPageProps {
 export const AboutPage: React.FC<AboutPageProps> = ({ onOpenConsultation }) => {
   return (
     <div className="bg-white min-h-screen">
-      <SEO
-        title="About Us | Dedicated Corporate & Compliance Advisory"
-        description="Learn about Registify Services, Gujarat's dedicated corporate advisory and statutory compliance partner supporting Indian startups and enterprises nationwide."
-        canonicalPath="/about"
-      />
       
       {/* 1. DISTINCT ABOUT US HERO SECTION (Split 2-Column Institutional Architectural Layout) */}
       <section className="relative bg-[#160E3D] text-white overflow-hidden pt-36 sm:pt-40 lg:pt-44 pb-16 sm:pb-20 lg:pb-24">

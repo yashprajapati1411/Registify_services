@@ -1,12 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Home, ArrowLeft, Search, Building, Landmark, Phone } from 'lucide-react';
-import { SEO } from '../components/common/SEO';
 
 export const NotFoundPage: React.FC = () => {
   return (
     <div className="min-h-[80vh] bg-[#FFF9F1] flex items-center justify-center pt-36 sm:pt-40 pb-20 px-4">
-      <SEO title="Page Not Found (404)" description="The requested page could not be found." />
       <div className="max-w-md w-full bg-white rounded-3xl p-8 border border-[#DFE4F1] shadow-card text-center space-y-6">
         <div className="w-16 h-16 bg-[#1B1247] text-[#FFB020] rounded-2xl flex items-center justify-center mx-auto font-black text-2xl shadow-inner border border-white/10">
           404

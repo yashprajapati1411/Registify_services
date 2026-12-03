@@ -1,5 +1,4 @@
 import React from 'react';
-import { SEO } from '../components/common/SEO';
 import { HeroSection } from '../components/home/HeroSection';
 import { IndiaMapSection } from '../components/home/IndiaMapSection';
 import { ServicesHomeSection } from '../components/home/ServicesHomeSection';
@@ -15,17 +14,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation }) => {
   const scrollToServices = () => {
     const el = document.getElementById('services');
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+      el.scrollIntoView({ behavior: 'auto' });
     }
   };
 
   return (
     <div className="bg-white min-h-screen">
-      <SEO
-        title="Company Registration, Startup India & Compliance"
-        description="Registify Services helps entrepreneurs establish, register, certify and grow their businesses across India. Company incorporation, Startup India, ISO certifications, and loans."
-        canonicalPath="/"
-      />
       {/* 1. HERO SECTION (Dark Royal Navy #2B1E6B with Floating Animated Certificates) */}
       <HeroSection
         onOpenConsultation={onOpenConsultation}

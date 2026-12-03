@@ -5,7 +5,6 @@ import {
 } from 'lucide-react';
 import { submitContactEnquiry } from '../services/enquiryService';
 import { validateFullName, validateIndianMobile, validateEmail, validateRequired } from '../utils/validation';
-import { SEO } from '../components/common/SEO';
 
 export const ContactPage: React.FC = () => {
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -82,11 +81,6 @@ export const ContactPage: React.FC = () => {
 
   return (
     <div className="bg-white min-h-screen pt-32 sm:pt-36 lg:pt-40 pb-16 md:pb-24">
-      <SEO
-        title="Contact Our Advisory Team"
-        description="Contact Registify Services advisory desk. Call +91 97259 91607 or email sales@registifyservices.com for company registration, loan assistance, and compliance services."
-        canonicalPath="/contact"
-      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Page Hero - Deep Navy Banner */}

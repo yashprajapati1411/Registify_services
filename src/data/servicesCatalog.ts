@@ -417,7 +417,7 @@ export const ALL_UNIFIED_SERVICES: UnifiedServiceItem[] = [
   ...DIGITAL_SERVICES
 ];
 
-const SLUG_ALIASES: Record<string, string> = {
+export const SLUG_ALIASES: Record<string, string> = {
   'web-development': 'website-development',
   'company-incorporation': 'company-registration',
   'pvt-ltd-registration': 'company-registration',

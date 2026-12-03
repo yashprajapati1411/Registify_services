@@ -1,44 +1,32 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import { headFor, schemaFor } from '../../data/searchPages';
 
-interface SEOProps {
-  title?: string;
-  description?: string;
-  canonicalPath?: string;
-}
-
-const DEFAULT_TITLE = 'Registify Services | Company Registration, Startup India, Certifications & Compliance';
-const DEFAULT_DESC = 'We help entrepreneurs establish, register, certify and grow their businesses across India. Company incorporation, Startup India, ISO certifications, and loans.';
-
-export const SEO: React.FC<SEOProps> = ({ title, description, canonicalPath }) => {
+export function SEO() {
+  const { pathname } = useLocation();
   useEffect(() => {
-    // 1. Update Document Title
-    const finalTitle = title ? `${title} | Registify Services` : DEFAULT_TITLE;
-    document.title = finalTitle;
-
-    // 2. Update Meta Description
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute('content', description || DEFAULT_DESC);
+    const {title, url, meta} = headFor(pathname);
+    document.title = title;
+    for (const [key, value] of Object.entries(meta)) {
+      const split = key.indexOf(':');
+      document.head.querySelector(`meta[${key.slice(0, split)}="${key.slice(split+1)}"]`)?.setAttribute('content', value);
     }
-
-    // 3. Update Open Graph Title & Description
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) {
-      ogTitle.setAttribute('content', finalTitle);
+    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (url) {
+      canonical ??= document.createElement('link');
+      canonical.rel = 'canonical';
+      canonical.href = url;
+      document.head.append(canonical);
+    } else canonical?.remove();
+    const schema = schemaFor(pathname);
+    document.getElementById('page-schema')?.remove();
+    if (schema) {
+      const script = document.createElement('script');
+      script.id = 'page-schema';
+      script.type = 'application/ld+json';
+      script.textContent = JSON.stringify(schema);
+      document.head.append(script);
     }
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) {
-      ogDesc.setAttribute('content', description || DEFAULT_DESC);
-    }
-
-    // 4. Update Canonical Link
-    if (canonicalPath) {
-      const canonical = document.querySelector('link[rel="canonical"]');
-      if (canonical) {
-        canonical.setAttribute('href', `https://registifyservices.com${canonicalPath}`);
-      }
-    }
-  }, [title, description, canonicalPath]);
-
+  }, [pathname]);
   return null;
-};
+}

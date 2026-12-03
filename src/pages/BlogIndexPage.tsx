@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BookOpen, Search, Clock, ArrowRight } from 'lucide-react';
 import { BLOG_POSTS } from '../data/blogData';
-import { SEO } from '../components/common/SEO';
 
 export const BlogIndexPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -27,11 +26,6 @@ export const BlogIndexPage: React.FC = () => {
 
   return (
     <div className="bg-white min-h-screen pt-32 sm:pt-36 lg:pt-40 pb-16 md:pb-20">
-      <SEO
-        title="Resources & Compliance Insights"
-        description="Comprehensive guides on company formation, GST compliance, ISO certifications, and business finance for Indian entrepreneurs."
-        canonicalPath="/blog"
-      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Header - Institutional Deep Navy */}
