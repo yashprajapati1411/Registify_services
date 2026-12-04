@@ -162,7 +162,7 @@ export const Footer: React.FC = () => {
               <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-[#CFC9EE]/70">
                 <Link to="/privacy-policy" className="hover:text-white">Privacy Policy</Link>
                 <span>•</span>
-                <Link to="/terms-and-conditions" className="hover:text-white">Terms</Link>
+                <Link to="/terms" className="hover:text-white">Terms</Link>
                 <span>•</span>
                 <Link to="/refund-policy" className="hover:text-white">Refund</Link>
                 <span>•</span>

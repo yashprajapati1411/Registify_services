@@ -1,9 +1,9 @@
 import { ALL_UNIFIED_SERVICES, SLUG_ALIASES } from './servicesCatalog';
 import { BLOG_POSTS } from './blogData';
 
-export const origin = 'https://registifyservices.com';
+export const origin = 'https://www.registifyservices.com';
 const fixed = [
-  ['/', 'Company Registration and Business Compliance in India', 'Explore company incorporation, startup recognition, GST, certifications and business finance assistance from Registify Services in India.'],
+  ['/', 'Registify Services | Company Registration and Business Compliance in India', 'Explore company incorporation, startup recognition, GST, certifications and business finance assistance from Registify Services in India.'],
   ['/about', 'About Our Business Advisory Services in India', 'Learn about Registify Services and its approach to company formation, compliance and finance assistance for Indian businesses.'],
   ['/services', 'Business Registration, Compliance and Loan Services', 'Browse services for company incorporation, GST, certifications, loan applications and digital growth. Find the documents and process for your service.'],
   ['/blog', 'Company Registration, GST and Business Loan Guides', 'Read practical guides to choosing a company structure, preparing registration documents and applying for business finance in India.'],
@@ -45,7 +45,7 @@ export function pageFor(pathname: string) {
 }
 export function headFor(path: string) {
   const page = pageFor(path);
-  const title = page.title + ' | Registify Services';
+  const title = page.path === '/' ? page.title : page.title + ' | Registify Services';
   const url = page.path ? origin + page.path : '';
   return {title, url, meta: {
     'name:title': title, 'name:description': page.description,
@@ -58,17 +58,85 @@ export function headFor(path: string) {
 export function schemaFor(path: string) {
   const page = pageFor(path);
   if (!page.path) return null;
-  const org = {'@type':'Organization', '@id':origin + '/#organization', name:'Registify Services', url:origin};
-  const graph: object[] = [org];
+  const orgId = origin + '/#organization';
+  const websiteId = origin + '/#website';
+  const pageUrl = origin + page.path;
+  const org = {
+    '@type': ['Organization', 'ProfessionalService'],
+    '@id': orgId,
+    name: 'Registify Services',
+    alternateName: ['Registify', 'www.registifyservices.com'],
+    url: origin + '/',
+    logo: {
+      '@type': 'ImageObject',
+      url: origin + '/android-chrome-512x512.png',
+      width: 512,
+      height: 512,
+    },
+    image: origin + '/images/og-preview.png',
+    description: 'Business registration, Startup India recognition, ISO certifications, GST and ROC compliance, and commercial loan assistance across India.',
+    telephone: '+91-97259-91607',
+    email: 'sales@registifyservices.com',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Corporate Heights, SG Highway',
+      addressLocality: 'Ahmedabad',
+      addressRegion: 'Gujarat',
+      postalCode: '380054',
+      addressCountry: 'IN',
+    },
+    areaServed: {'@type': 'Country', name: 'India'},
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: '+91-97259-91607',
+      email: 'sales@registifyservices.com',
+      contactType: 'customer service',
+      areaServed: 'IN',
+    },
+  };
+  const website = {
+    '@type': 'WebSite',
+    '@id': websiteId,
+    url: origin + '/',
+    name: 'Registify Services',
+    alternateName: ['Registify', 'registifyservices.com'],
+    publisher: {'@id': orgId},
+    inLanguage: 'en-IN',
+  };
+  const webpage = {
+    '@type': 'WebPage',
+    '@id': pageUrl + '#webpage',
+    url: pageUrl,
+    name: headFor(page.path).title,
+    description: page.description,
+    isPartOf: {'@id': websiteId},
+    about: {'@id': orgId},
+    inLanguage: 'en-IN',
+  };
+  const graph: object[] = [org, website, webpage];
   const items = [{name:'Home', item:origin + '/'}];
-  if (page.path.startsWith('/services/')) items.push({name:'Services', item:origin + '/services'});
+  if (page.path.startsWith('/services/')) {
+    items.push({name:'Services', item:origin + '/services'});
+    const service = ALL_UNIFIED_SERVICES.find(s => '/services/' + s.slug === page.path);
+    if (service) {
+      graph.push({
+        '@type': 'Service',
+        name: service.title,
+        description: page.description,
+        serviceType: service.categoryLabel,
+        provider: {'@id': orgId},
+        areaServed: {'@type': 'Country', name: 'India'},
+        url: pageUrl,
+      });
+    }
+  }
   if (page.path.startsWith('/blog/')) {
     items.push({name:'Blog', item:origin + '/blog'});
     const post = BLOG_POSTS.find(p => '/blog/' + p.slug === page.path)!;
-    graph.push({'@type':'BlogPosting', headline:post.title, description:post.metaDescription, author:{'@type':'Organization', name:post.author}, publisher:{'@id':org['@id']}, mainEntityOfPage:origin + page.path});
+    graph.push({'@type':'BlogPosting', headline:post.title, description:post.metaDescription, author:{'@type':'Organization', name:post.author}, publisher:{'@id':orgId}, mainEntityOfPage:pageUrl});
   }
   if (page.path !== '/') {
-    items.push({name:page.title, item:origin + page.path});
+    items.push({name:page.title, item:pageUrl});
     graph.push({'@type':'BreadcrumbList', itemListElement:items.map((v,i) => ({'@type':'ListItem', position:i+1, ...v}))});
   }
   return {'@context':'https://schema.org','@graph':graph};

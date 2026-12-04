@@ -109,7 +109,7 @@ export const ComplianceSection: React.FC<ComplianceSectionProps> = ({ onOpenCons
 
           <div className="flex items-center gap-3 flex-shrink-0 w-full sm:w-auto">
             <Link
-              to="/business/roc-compliance"
+              to="/services/roc-compliance"
               className="flex-1 sm:flex-none px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold text-center transition-colors"
             >
               Learn More

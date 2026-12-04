@@ -69,7 +69,7 @@ export const TaxationAccountingSection: React.FC<TaxationAccountingProps> = ({ o
 
             <div className="pt-6 mt-6 border-t border-slate-200/80 flex items-center justify-between">
               <Link
-                to="/business/gst-services"
+                to="/services/gst-services"
                 className="text-xs font-bold text-teal-600 hover:text-teal-800 flex items-center gap-1"
               >
                 <span>GST Details</span>
@@ -126,7 +126,7 @@ export const TaxationAccountingSection: React.FC<TaxationAccountingProps> = ({ o
 
             <div className="pt-6 mt-6 border-t border-slate-200/80 flex items-center justify-between">
               <Link
-                to="/business/taxation-accounting"
+                to="/services/taxation-accounting"
                 className="text-xs font-bold text-royal-600 hover:text-royal-800 flex items-center gap-1"
               >
                 <span>Taxation Details</span>
@@ -183,7 +183,7 @@ export const TaxationAccountingSection: React.FC<TaxationAccountingProps> = ({ o
 
             <div className="pt-6 mt-6 border-t border-slate-200/80 flex items-center justify-between">
               <Link
-                to="/business/taxation-accounting"
+                to="/services/taxation-accounting"
                 className="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1"
               >
                 <span>CMA & Accounting</span>

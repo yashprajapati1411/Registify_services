@@ -76,7 +76,7 @@ export const CoreDivisionsSection: React.FC<CoreDivisionsSectionProps> = ({ onOp
 
             <div className="pt-8 flex flex-col sm:flex-row items-center gap-3">
               <Link
-                to="/loans"
+                to="/services"
                 className="w-full sm:w-auto px-6 py-3 bg-[#246BCE] hover:bg-royal-600 text-white rounded-xl text-sm font-bold shadow-sm transition-all flex items-center justify-center gap-2 group-hover:translate-x-0.5"
               >
                 <span>Explore Loan Solutions</span>
@@ -140,7 +140,7 @@ export const CoreDivisionsSection: React.FC<CoreDivisionsSectionProps> = ({ onOp
 
             <div className="pt-8 flex flex-col sm:flex-row items-center gap-3">
               <Link
-                to="/business"
+                to="/services"
                 className="w-full sm:w-auto px-6 py-3 bg-[#18A999] hover:bg-teal-600 text-white rounded-xl text-sm font-bold shadow-sm transition-all flex items-center justify-center gap-2 group-hover:translate-x-0.5"
               >
                 <span>Explore Business Services</span>
